@@ -1015,8 +1015,8 @@ const PRESETS=[
 const OWN=PRESETS.filter(p=>p.id!=="kvartyrnyk");
 /* на головній дві картки: Квартирник і «Створити свій» (Студія, Урок, Плівка на вибір у редакторі) */
 const CARDS=[
-  {preset:"kvartyrnyk",name:"Квартирник",desc:"Внутрішній концерт · "+KV_DATE},
-  {preset:"studio",name:"Створити свій",desc:"Сам обираєш стиль, формат і текст"}
+  {preset:"kvartyrnyk",name:"Квартирник"},
+  {preset:"studio",name:"Створити свій"}
 ];
 const TONES=[["natural","Натурально"],["warm","Тепло"],["bw","Ч/Б"]];
 const st={fmt:"post",preset:"studio",head:0,own:"",instr:"Гітара",date:KV_DATE,tone:"natural",zoom:1,ox:0,oy:0};
@@ -1170,7 +1170,7 @@ const DRAW={
     c.fillStyle=WHITE;const lines=wrap(c,t,W-M*2),lh=fs*1.04;let y=foot-196-(lines.length-1)*lh;
     lines.forEach(l=>{c.fillText(l,M,y);y+=lh});c.restore();
     c.font="600 34px Nunito, sans-serif";c.fillStyle="rgba(255,255,255,.88)";
-    c.fillText("Внутрішній концерт · "+KV_DATE,M,foot-122);
+    c.fillText(KV_DATE,M,foot-122);
     rule(c,M,W-M,foot-82,WHITE,.3);
     wordmark(c,M,foot-6,40,WHITE,YEL);
   }
@@ -1264,7 +1264,7 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClie
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
 seg($('#phFmt'),Object.entries(FMT).map(([k,v])=>[k,v.name]),"fmt");
 seg($('#phPreset'),OWN.map(x=>[x.id,x.name]),"preset",syncPreset);syncPreset();
-$('#phGrid').innerHTML=CARDS.map(k=>`<button class="ph-card" type="button" data-p="${k.preset}"><canvas data-p="${k.preset}" width="1080" height="1350" aria-hidden="true"></canvas><b>${k.name}</b><small>${k.desc}</small></button>`).join("");
+$('#phGrid').innerHTML=CARDS.map(k=>`<button class="ph-card" type="button" data-p="${k.preset}"><canvas data-p="${k.preset}" width="1080" height="1350" aria-hidden="true"></canvas><b>${k.name}</b></button>`).join("");
 $('#phGrid').addEventListener('click',e=>{const b=e.target.closest('.ph-card');if(b)openEd(b.dataset.p)});
 drawGrid();
 // canvas text needs the web fonts loaded first
