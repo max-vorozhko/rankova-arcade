@@ -285,6 +285,15 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
 .ph-card{font:inherit;color:inherit;text-align:left;background:var(--surface);border:0;border-radius:24px;box-shadow:var(--sh-m);padding:12px;display:grid;gap:8px;cursor:pointer;transition:transform .15s, box-shadow .15s;min-width:0}
 .ph-card:hover{transform:translateY(-3px);box-shadow:var(--sh-l)}
 .ph-card canvas{width:100%;height:auto;display:block;border-radius:14px}
+.ph-prev{position:relative;display:block}
+.ph-add{position:absolute;left:0;right:0;top:22%;display:grid;justify-items:center;gap:10px;color:#fff;pointer-events:none;transition:opacity .2s}
+.ph-add-ic{position:relative;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .15s}
+.ph-add-ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
+.ph-add-ic i{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#231F20;font:900 20px/26px Nunito,sans-serif;font-style:normal;text-align:center}
+.ph-add-t{font-weight:800;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ph-card:hover .ph-add-ic{transform:scale(1.06)}
+.ph-grid.has-photo .ph-add{opacity:0}
+@media (max-width:640px){.ph-add{top:15%;gap:6px}.ph-add-ic{width:56px;height:56px}.ph-add-ic svg{width:26px;height:26px}.ph-add-ic i{width:22px;height:22px;font-size:17px;line-height:22px}.ph-add-t{font-size:13px}}
 .ph-card b{font-family:var(--f-display);font-size:16px;padding:0 4px}
 .ph-card small{display:block;color:var(--muted);font-size:13px;padding:0 4px 4px;line-height:1.35}
 .ph-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
@@ -1230,7 +1239,7 @@ function loadFile(f){
     c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     URL.revokeObjectURL(url);IMG=c;imgId++;toneCache.clear();st.zoom=1;$('#phZoom').value=1;st.ox=st.oy=0;
     if(ed.hidden)openEd();else{setHasPhoto();draw()}
-    drawGrid();track('photo_upload',{});
+    $('#phGrid').classList.add('has-photo');drawGrid();track('photo_upload',{});
   };
   im.onerror=()=>{URL.revokeObjectURL(url);msg('Не вдалося відкрити це фото. Спробуй інше (JPG або PNG).')};
   im.src=url;
@@ -1265,7 +1274,7 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClie
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
 seg($('#phFmt'),Object.entries(FMT).map(([k,v])=>[k,v.name]),"fmt");
 seg($('#phPreset'),OWN.map(x=>[x.id,x.name]),"preset",syncPreset);syncPreset();
-$('#phGrid').innerHTML=CARDS.map(k=>`<button class="ph-card" type="button" data-p="${k.preset}"><canvas data-p="${k.preset}" width="1080" height="1350" aria-hidden="true"></canvas><b>${k.name}</b></button>`).join("");
+$('#phGrid').innerHTML=CARDS.map(k=>`<button class="ph-card" type="button" data-p="${k.preset}"><span class="ph-prev"><canvas data-p="${k.preset}" width="1080" height="1350" aria-hidden="true"></canvas><span class="ph-add" aria-hidden="true"><span class="ph-add-ic"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.3-2h5.2l1.3 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg><i>+</i></span><span class="ph-add-t">Завантаж фото</span></span></span><b>${k.name}</b></button>`).join("");
 $('#phGrid').addEventListener('click',e=>{const b=e.target.closest('.ph-card');if(b)openEd(b.dataset.p)});
 drawGrid();
 // canvas text needs the web fonts loaded first
