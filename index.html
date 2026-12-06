@@ -98,7 +98,7 @@ kbd{font-family:var(--f-body);font-size:11px;font-weight:800;border:1.5px solid 
 .side{display:grid;gap:24px;min-width:0}
 .hero > *{min-width:0}
 .eyebrow{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-.h-heart{display:inline-block;width:.48em;height:.44em;margin-left:.06em;vertical-align:baseline;fill:#FFDF18;stroke:#231F20;stroke-width:2.4;stroke-linejoin:round;overflow:visible}
+.h-heart{display:inline-block;width:.56em;height:.52em;margin-left:.08em;vertical-align:baseline;fill:#FFDF18;stroke:#231F20;stroke-width:2.4;stroke-linejoin:round;overflow:visible}
 .hero h1{font-size:clamp(32px,10vw,76px);margin-top:10px;letter-spacing:-.01em}
 .hero p.lead{font-size:18px;max-width:34em;margin:16px 0 22px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
@@ -1077,7 +1077,7 @@ function headline(c,text,x,yBottom,size,maxW,col,dotCol){
   const dot=/\.$/.test(text),t=dot?text.slice(0,-1):text;
   const lines=wrap(c,t,maxW),lh=size*1.08;
   let y=yBottom-(lines.length-1)*lh;const top=y-size*.78;
-  lines.forEach((l,i)=>{c.fillText(l,x,y);if(dot&&i===lines.length-1){const w=c.measureText(l).width;heart(c,x+w+size*.26,y-size*.2,size*.2,dotCol)}y+=lh});
+  lines.forEach((l,i)=>{c.fillText(l,x,y);if(dot&&i===lines.length-1){const w=c.measureText(l).width;{const r=size*.27;heart(c,x+w+size*.1+r*1.05,y-r*.95,r,dotCol)}}y+=lh});
   c.restore();return top;
 }
 /* photo: cover-crop into a box, with zoom/offset and a tone; cached per size */
@@ -1150,7 +1150,7 @@ const DRAW={
     const pw=W-M*2,ph=story?Math.round(pw*1.25):H-M-250,py=story?350:M;
     photo(c,M,py,pw,ph,s);
     const ty=py+ph+(story?120:104);
-    {const fs=story?62:56,ht=headText(s,p),dot=/\.$/.test(ht),t=dot?ht.slice(0,-1):ht;c.save();c.font=`700 ${fs}px Comfortaa, sans-serif`;c.fillStyle=INK;c.fillText(t,M,ty);if(dot)heart(c,M+c.measureText(t).width+fs*.26,ty-fs*.2,fs*.2,"#E8C400");c.restore()}
+    {const fs=story?62:56,ht=headText(s,p),dot=/\.$/.test(ht),t=dot?ht.slice(0,-1):ht;c.save();c.font=`700 ${fs}px Comfortaa, sans-serif`;c.fillStyle=INK;c.fillText(t,M,ty);if(dot){const r=fs*.27;heart(c,M+c.measureText(t).width+fs*.1+r*1.05,ty-r*.95,r,"#E8C400")};c.restore()}
     const d=new Date(),months=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
     c.font="600 26px Nunito, sans-serif";c.fillStyle="#7a746f";c.fillText(`Rankova Studio · ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`,M,ty+(story?58:52));
     sun(c,W-M-32,ty-(story?14:12),18,"#E8C400",5);
