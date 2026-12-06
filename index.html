@@ -1102,18 +1102,15 @@ const DRAW={
     shade(c,0,H*.2,.55,0,W);shade(c,H*.48,H,0,.82,W);
     const M=72,story=H>1500,T=story?200:M,B=story?230:72;
     wordmark(c,M,T+52,46,WHITE,YEL);
-    c.font="800 24px Nunito, sans-serif";c.fillStyle="rgba(255,255,255,.85)";spaced(c,"#RANKOVASTUDIO",W-M,T+34,5,"right");
     headline(c,headText(s,p),M,H-B-118,story?128:116,W-M*2,WHITE,YEL);
     rule(c,M,W-M,H-B-46,WHITE,.35);
     label(c,"Рівне · вул. П. Могили, 28",M,H-B,"rgba(255,255,255,.8)",22);
-    label(c,"@rankova.studio",W-M,H-B,"rgba(255,255,255,.8)",22,"right");
   },
   lesson(c,W,H,s,p){
     photo(c,0,0,W,H,s);
     shade(c,0,H*.22,.6,0,W);shade(c,H*.42,H,0,.9,W);
     const M=72,story=H>1500,T=story?200:M;
     wordmark(c,M,T+52,46,WHITE,YEL);
-    c.font="800 24px Nunito, sans-serif";c.fillStyle="rgba(255,255,255,.85)";spaced(c,"#RANKOVASTUDIO",W-M,T+34,5,"right");
     const foot=H-(story?230:72),rowTop=foot-220;
     headline(c,headText(s,p),M,rowTop-70,story?128:112,W-M*2,WHITE,YEL);
     // data row, like a run summary: instrument | date | format
@@ -1159,7 +1156,6 @@ const DRAW={
     c.fillText("Внутрішній концерт · "+KV_DATE,M,foot-122);
     rule(c,M,W-M,foot-82,WHITE,.3);
     wordmark(c,M,foot-6,40,WHITE,YEL);
-    label(c,"@rankova.studio",W-M,foot-14,"rgba(255,255,255,.8)",22,"right");
   }
 };
 function wordmarkW(c,h){c.save();c.font=`500 ${h}px Jost, Futura, sans-serif`;let w=0;for(const ch of "RANKVA")w+=c.measureText(ch).width;c.restore();return w+h*.78+h*.16*6}
