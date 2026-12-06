@@ -124,7 +124,7 @@ section{padding-block:12px 36px}
 
 /* game cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.card{position:relative;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:var(--r);box-shadow:5px 5px 0 var(--shadow);padding:20px;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;cursor:pointer;transition:transform .15s, box-shadow .15s}
+.card{position:relative;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:var(--r);box-shadow:5px 5px 0 var(--shadow);padding:20px;display:grid;grid-template-rows:auto 1fr auto;gap:10px;cursor:pointer;transition:transform .15s, box-shadow .15s}
 .card:hover{transform:translate(-2px,-3px) rotate(-.4deg);box-shadow:8px 8px 0 var(--shadow)}
 .card .ic{width:58px;height:58px;border-radius:16px;background:var(--brand);color:var(--on-brand);border:2px solid var(--border);display:grid;place-items:center}
 .card .ic svg{width:34px;height:34px}
@@ -537,7 +537,7 @@ const INSTR=[
  {id:'vocal',inst:'Вокал',game:'Чистий слух',desc:'Дві ноти: вище, нижче чи та сама? Тренуй слух, як на розспівці.',
   rules:['Слухаєш дві ноти голосом.','Обираєш: друга нота вища, нижча чи та сама.','10 раундів, і з кожним інтервал усе менший.'],
   tips:['Чиста інтонація — це натренований слух, а не «талант від природи». Його качають, як м’яз.','Перед співом розспівайся: кілька хвилин губної трелі знімають напругу зі зв’язок.'],run:gameVocal},
- {id:'piano',inst:'Фортепіано',game:'Мелодійна пам’ять',desc:'Послухай мелодію і повтори на клавішах. Кожен раунд — на ноту довше.',
+ {id:'piano',inst:'Фортепіано',game:'Музична пам’ять',desc:'Послухай мелодію і повтори на клавішах. Кожен раунд — на ноту довше.',
   rules:['Слухаєш мелодію і дивишся, які клавіші світяться.','Повторюєш її мишкою, пальцем або клавішами A S D F G H J K.','Маєш дві спроби на всю гру.'],
   tips:['До–Ре–Мі–Фа–Соль–Ля–Сі — це білі клавіші. Чорні — півтони між ними.','Ноту До знайти легко: це біла клавіша одразу ліворуч від двох чорних.'],run:gamePiano},
  {id:'drums',inst:'Барабани',game:'Грув-машина',desc:'Ноти падають — влучай у такт. Бочка, малий барабан і хай-хет.',
@@ -572,7 +572,6 @@ function renderHub(){
   $('#grid').innerHTML=INSTR.map(i=>{const b=+store.best[i.id]||0;return `<button class="card" type="button" data-id="${i.id}">
     <span class="ic">${ICON[i.id]}</span>
     <span><span class="inst">${i.inst}</span><h3>${i.game}</h3></span>
-    <p>${i.desc}</p>
     <span class="meta"><span class="best">${b?'Рекорд: '+b:'Ще не грав'}</span><span class="go">${b?'Ще раз':'Грати'}</span></span></button>`}).join('');
   const t=total(),k=level(t),cur=LEVELS[k],nx=LEVELS[k+1];
   $('#lvlName').textContent=cur[1];$('#lvlPts').textContent=t+' '+plural(t,'бал','бали','балів');
