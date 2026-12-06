@@ -1119,18 +1119,22 @@ function photo(c,bx,by,bw,bh,s){
 function shade(c,y0,y1,a0,a1,W){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,`rgba(28,24,25,${a0})`);g.addColorStop(1,`rgba(28,24,25,${a1})`);c.fillStyle=g;c.fillRect(0,y0,W,y1-y0)}
 function rule(c,x0,x1,y,col,a){c.save();c.globalAlpha=a;c.fillStyle=col;c.fillRect(x0,y,x1-x0,2);c.restore()}
 function label(c,t,x,y,col,size,align){c.save();c.font=`800 ${size}px Nunito, sans-serif`;c.fillStyle=col;spaced(c,t.toUpperCase(),x,y,size*.22,align);c.restore()}
+const MONTHS_UA=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+function todayUA(){const d=new Date();return d.getDate()+" "+MONTHS_UA[d.getMonth()]}
 function headText(s,p){return (s.own||"").trim()||p.heads[Math.min(s.head,p.heads.length-1)]}
 
 /* ---------- presets ---------- */
 const DRAW={
   studio(c,W,H,s,p){
     photo(c,0,0,W,H,s);
-    shade(c,0,H*.2,.55,0,W);shade(c,H*.48,H,0,.82,W);
-    const M=72,story=H>1500,T=story?200:M,B=story?230:72;
-    wordmark(c,M,T+52,46,WHITE,YEL);
-    headline(c,headText(s,p),M,H-B-118,story?128:116,W-M*2,WHITE,YEL);
-    rule(c,M,W-M,H-B-46,WHITE,.35);
-    label(c,"Рівне · вул. П. Могили, 28",M,H-B,"rgba(255,255,255,.8)",22);
+    shade(c,0,H*.2,.35,0,W);shade(c,H*.48,H,0,.82,W);
+    const M=72,story=H>1500,foot=H-(story?230:72);
+    // same footer as Kvartyrnyk: title above the rule, logo left and today's date right on one baseline
+    headline(c,headText(s,p),M,foot-150,story?128:116,W-M*2,WHITE,YEL);
+    rule(c,M,W-M,foot-82,WHITE,.3);
+    const base=foot-14;
+    wordmark(c,M,base,40,WHITE,YEL);
+    c.save();c.font="700 40px Comfortaa, sans-serif";c.fillStyle=YEL;c.textAlign="right";c.fillText(todayUA(),W-M,base);c.restore();
   },
   lesson(c,W,H,s,p){
     photo(c,0,0,W,H,s);
