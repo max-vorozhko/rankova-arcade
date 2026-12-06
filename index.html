@@ -576,7 +576,7 @@ function renderHub(){
   $('#grid').innerHTML=INSTR.map(i=>{const b=+store.best[i.id]||0;return `<button class="card" type="button" data-id="${i.id}" aria-label="${i.inst}: ${i.game}">
     ${b?`<span class="best" title="Рекорд">${b}</span>`:''}
     <span class="ic">${ICON[i.id]}</span>
-    <span class="nm"><b>${i.inst}</b><span>${i.game}</span></span></button>`}).join('');
+    <span class="nm"><b>${i.id==='ethno'?i.game:i.inst}</b></span></button>`}).join('');
   const t=total(),k=level(t),cur=LEVELS[k],nx=LEVELS[k+1];
   $('#lvlName').textContent=cur[1];$('#lvlPts').textContent=t+' '+plural(t,'бал','бали','балів');
   $('#xpBar').style.width=(nx?Math.min(100,(t-cur[0])/(nx[0]-cur[0])*100):100)+'%';
