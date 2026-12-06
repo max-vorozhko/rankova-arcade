@@ -280,10 +280,10 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
 .sheet ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}
 .sheet .xbtn{position:absolute;top:12px;right:12px;border-color:var(--border);background:var(--fg);color:var(--bg)}
 .sheet kbd{font:inherit;font-weight:800;border:2px solid var(--border);border-radius:8px;padding:0 6px;white-space:nowrap}
-.ph-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ph-card{font:inherit;color:inherit;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-m);padding:10px;display:grid;gap:8px;cursor:pointer;transition:transform .15s, box-shadow .15s;min-width:0}
-.ph-card:hover{transform:translate(-2px,-2px);box-shadow:var(--sh-l)}
-.ph-card canvas{width:100%;height:auto;display:block;border-radius:10px}
+.ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
+.ph-card{font:inherit;color:inherit;text-align:left;background:var(--surface);border:0;border-radius:24px;box-shadow:var(--sh-m);padding:12px;display:grid;gap:8px;cursor:pointer;transition:transform .15s, box-shadow .15s;min-width:0}
+.ph-card:hover{transform:translateY(-3px);box-shadow:var(--sh-l)}
+.ph-card canvas{width:100%;height:auto;display:block;border-radius:14px}
 .ph-card b{font-family:var(--f-display);font-size:16px;padding:0 4px}
 .ph-card small{display:block;color:var(--muted);font-size:13px;padding:0 4px 4px;line-height:1.35}
 .ph-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
@@ -305,7 +305,7 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
 .ph-act{display:flex;gap:10px;flex-wrap:wrap}
 .ph-act .btn{flex:1 1 140px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-@media (max-width:900px){.ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-ed{grid-template-columns:1fr;padding-block:16px 32px}#phCanvas{max-height:55vh}}
+@media (max-width:900px){.ph-grid{gap:12px}.ph-ed{grid-template-columns:1fr;padding-block:16px 32px}#phCanvas{max-height:55vh}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -428,7 +428,7 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
     </div>
     <div class="ph-ctrl">
       <div class="ph-f"><span class="lab">Формат</span><div class="seg" id="phFmt"></div></div>
-      <div class="ph-f"><span class="lab">Стиль</span><div class="seg" id="phPreset"></div></div>
+      <div class="ph-f" id="phPresetF"><span class="lab">Стиль</span><div class="seg" id="phPreset"></div></div>
       <div class="ph-f"><label class="lab" for="phHead">Текст</label><select id="phHead"></select>
         <input type="text" id="phOwn" maxlength="28" placeholder="Або свій текст" autocomplete="off"></div>
       <div class="ph-f" id="phInstrF"><label class="lab" for="phInstr">Інструмент</label><select id="phInstr"></select></div>
@@ -1011,6 +1011,12 @@ const PRESETS=[
   {id:"film",name:"Плівка",desc:"Біла рамка, як друковане фото",heads:["Музика для всіх.","З репетиції.","Момент з уроку.","Тут звучить музика."],tone:"warm"},
   {id:"kvartyrnyk",name:"Квартирник",desc:"Внутрішній концерт · "+KV_DATE,heads:["Квартирник","Грали свої","Вечір живої музики"],tone:"warm"}
 ];
+const OWN=PRESETS.filter(p=>p.id!=="kvartyrnyk");
+/* на головній дві картки: Квартирник і «Створити свій» (Студія, Урок, Плівка на вибір у редакторі) */
+const CARDS=[
+  {preset:"kvartyrnyk",name:"Квартирник",desc:"Внутрішній концерт · "+KV_DATE},
+  {preset:"studio",name:"Створити свій",desc:"Сам обираєш стиль, формат і текст"}
+];
 const TONES=[["natural","Натурально"],["warm","Тепло"],["bw","Ч/Б"]];
 const st={fmt:"post",preset:"studio",head:0,own:"",instr:"Гітара",date:KV_DATE,tone:"natural",zoom:1,ox:0,oy:0};
 let IMG=null,imgId=0;
@@ -1197,7 +1203,8 @@ function draw(){render(cv,st)}
 function drawGrid(){document.querySelectorAll('#phGrid canvas').forEach(c=>{const p=PRESETS.find(x=>x.id===c.dataset.p);render(c,{fmt:"post",preset:p.id,head:0,own:"",instr:st.instr,date:KV_DATE,tone:p.tone,zoom:1,ox:0,oy:0})})}
 function setHasPhoto(){const has=!!IMG;$('#phEmpty').hidden=has;$('#phShare').disabled=!has;$('#phSave').disabled=!has;$('#phChange').hidden=!has}
 function openEd(preset){
-  if(preset){st.preset=preset;seg($('#phPreset'),PRESETS.map(x=>[x.id,x.name]),"preset",syncPreset);syncPreset()}
+  if(preset){st.preset=preset;seg($('#phPreset'),OWN.map(x=>[x.id,x.name]),"preset",syncPreset);syncPreset()}
+  $('#phPresetF').hidden=st.preset==="kvartyrnyk";
   ed.hidden=false;document.body.classList.add('lock');setHasPhoto();draw();track('photo_open',{preset:st.preset});
 }
 function closeEd(){ed.hidden=true;document.body.classList.remove('lock')}
@@ -1245,8 +1252,8 @@ cv.addEventListener('pointerdown',e=>{if(!IMG)return;drag={x:e.clientX,y:e.clien
 cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClientRect();st.ox=Math.max(-1,Math.min(1,drag.ox-(e.clientX-drag.x)/r.width*2.2));st.oy=Math.max(-1,Math.min(1,drag.oy-(e.clientY-drag.y)/r.height*2.2));draw()});
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
 seg($('#phFmt'),Object.entries(FMT).map(([k,v])=>[k,v.name]),"fmt");
-seg($('#phPreset'),PRESETS.map(x=>[x.id,x.name]),"preset",syncPreset);syncPreset();
-$('#phGrid').innerHTML=PRESETS.map(p=>`<button class="ph-card" type="button" data-p="${p.id}"><canvas data-p="${p.id}" width="1080" height="1350" aria-hidden="true"></canvas><b>${p.name}</b><small>${p.desc}</small></button>`).join("");
+seg($('#phPreset'),OWN.map(x=>[x.id,x.name]),"preset",syncPreset);syncPreset();
+$('#phGrid').innerHTML=CARDS.map(k=>`<button class="ph-card" type="button" data-p="${k.preset}"><canvas data-p="${k.preset}" width="1080" height="1350" aria-hidden="true"></canvas><b>${k.name}</b><small>${k.desc}</small></button>`).join("");
 $('#phGrid').addEventListener('click',e=>{const b=e.target.closest('.ph-card');if(b)openEd(b.dataset.p)});
 drawGrid();
 // canvas text needs the web fonts loaded first
