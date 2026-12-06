@@ -1167,12 +1167,13 @@ const DRAW={
     const t=headText(s,p);
     let fs=story?150:136;c.save();c.font=`700 ${fs}px Comfortaa, sans-serif`;
     while(fs>70&&wrap(c,t,W-M*2).some(l=>c.measureText(l).width>W-M*2)){fs-=4;c.font=`700 ${fs}px Comfortaa, sans-serif`}
-    c.fillStyle=WHITE;const lines=wrap(c,t,W-M*2),lh=fs*1.04;let y=foot-196-(lines.length-1)*lh;
+    // title sits above the rule; one footer row below: logo left, date right, on a shared baseline
+    c.fillStyle=WHITE;const lines=wrap(c,t,W-M*2),lh=fs*1.04;let y=foot-150-(lines.length-1)*lh;
     lines.forEach(l=>{c.fillText(l,M,y);y+=lh});c.restore();
-    c.font="600 34px Nunito, sans-serif";c.fillStyle="rgba(255,255,255,.88)";
-    c.fillText(KV_DATE,M,foot-122);
     rule(c,M,W-M,foot-82,WHITE,.3);
-    wordmark(c,M,foot-6,40,WHITE,YEL);
+    const base=foot-14;
+    wordmark(c,M,base,40,WHITE,YEL);
+    c.save();c.font="700 40px Comfortaa, sans-serif";c.fillStyle=YEL;c.textAlign="right";c.fillText(KV_DATE,W-M,base);c.restore();
   }
 };
 function wordmarkW(c,h){c.save();c.font=`500 ${h}px Jost, Futura, sans-serif`;let w=0;for(const ch of "RANKVA")w+=c.measureText(ch).width;c.restore();return w+h*.78+h*.16*6}
