@@ -1373,7 +1373,7 @@ const QRS={
    поставте open:false. Екран для проєктора: #vote-screen (тільки результати). */
 const POLL={
   id:"kv-2026-12-13",
-  open:true,
+  open:false, // увімкнути (true), коли будуть справжні варіанти
   q:"Що зіграти на біс?",
   options:["Варіант 1","Варіант 2","Варіант 3"]
 };
@@ -1436,7 +1436,7 @@ const POLL={
 }
 
 /* ---------- deep links: #play-<гра> (ярлики на іконці застосунку) ---------- */
-function fromHash(){if(/^#vote(-screen)?$/.test(location.hash)){const sc=location.hash==='#vote-screen';history.replaceState(null,'',location.pathname+location.search);openVote(sc);return}const m=/^#play-(\w+)$/.exec(location.hash);if(m&&INSTR.some(i=>i.id===m[1])){history.replaceState(null,'',location.pathname+location.search);openGame(m[1])}}
+function fromHash(){if(/^#vote(-screen)?$/.test(location.hash)&&(POLL.open||location.hash==='#vote-screen')){const sc=location.hash==='#vote-screen';history.replaceState(null,'',location.pathname+location.search);openVote(sc);return}const m=/^#play-(\w+)$/.exec(location.hash);if(m&&INSTR.some(i=>i.id===m[1])){history.replaceState(null,'',location.pathname+location.search);openGame(m[1])}}
 addEventListener('hashchange',fromHash);
 
 /* ---------- boot ---------- */
