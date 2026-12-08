@@ -236,6 +236,44 @@ footer{padding-block:0 32px;color:var(--muted);font-size:14px;text-align:center}
 .tbar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
 .tbar i{display:block;height:100%;background:var(--fg);width:100%;transition:width .1s linear}
 .big-btn{min-height:72px;font-size:18px;padding:0 30px}
+.hero-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
+.hero-links .lnk-install{margin-top:0}
+.hero-links .lnk-install[hidden]{display:none}
+.vote-card{background:var(--surface);border-radius:24px;box-shadow:var(--sh-m);padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.vote-card h2{margin-top:8px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#C8323A}
+.live i{width:10px;height:10px;border-radius:50%;background:#E5484D;animation:livePulse 1.4s ease-in-out infinite}
+.vc-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#poll .vc-act .btn{flex:1 1 140px;border:0;box-shadow:var(--sh-s)}
+#voteGo{background:#FFDF18;color:#231F20}
+.qs{text-align:center}
+.qs h3{margin:0 40px 14px}
+.qs-code{background:#fff;border-radius:20px;padding:18px;margin:0 auto;max-width:300px;box-shadow:var(--sh-s)}
+.qs-code svg{display:block;width:100%;height:auto}
+.qs-note{margin:14px 0;color:var(--muted);font-weight:700}
+.qs-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@keyframes livePulse{50%{opacity:.35;transform:scale(.8)}}
+.vote{max-width:620px;padding-block:28px 48px;display:grid;gap:18px;align-content:start}
+.vote h3{font-size:clamp(26px,6vw,40px);line-height:1.1}
+.vote .v-sub{margin:0;color:var(--muted);font-weight:700}
+.v-opts{display:grid;gap:12px}
+.v-opt{font:inherit;text-align:left;font-weight:900;font-size:19px;min-height:72px;padding:14px 22px;border:0;border-radius:20px;background:var(--surface);color:var(--fg);box-shadow:var(--sh-m);cursor:pointer;display:flex;align-items:center;gap:14px;transition:transform .12s}
+.v-opt:active{transform:scale(.98)}
+.v-opt b{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:18px}
+.v-opt:disabled{opacity:.6;cursor:wait}
+.v-res{display:grid;gap:14px}
+.v-row{position:relative;overflow:hidden;border-radius:18px;background:var(--surface);box-shadow:var(--sh-s);padding:16px 18px;display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px}
+.v-row .bar{position:absolute;inset:0 auto 0 0;background:var(--brand);opacity:.55;transition:width .6s ease;z-index:0}
+.v-row.top .bar{opacity:1}
+.v-row>span{position:relative;z-index:1}
+.v-row .nm{flex:1;min-width:0}
+.v-row .pc{font-variant-numeric:tabular-nums}
+.v-row.mine .nm::after{content:" · твій голос";font-weight:700;font-size:14px;color:var(--muted)}
+.v-total{margin:0;color:var(--muted);font-weight:800}
+.vote.screen{max-width:1100px}
+.vote.screen h3{font-size:clamp(36px,6vw,72px)}
+.vote.screen .v-row{font-size:clamp(22px,3.4vw,40px);padding:24px 28px;border-radius:26px}
+.vote.screen .v-total{font-size:clamp(18px,2.2vw,26px)}
 
 /* sopilka */
 .sop{position:relative;width:100%;max-width:640px;height:92px;background:linear-gradient(180deg,#D9A86A,#B07A3E 70%,#8D5E2C);border:3px solid #231F20;border-radius:46px 20px 20px 46px;display:flex;align-items:center;gap:0;padding:0 26px 0 120px;box-shadow:var(--sh-m)}
@@ -337,7 +375,7 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
         <div class="eyebrow">Rankova Arcade · 7 інструментів</div>
         <h1>Музика для всіх<svg class="h-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C10 19 2 13.6 2 7.4 2 4.2 4.4 2 7.2 2c2 0 3.6 1.1 4.8 2.8C13.2 3.1 14.8 2 16.8 2 19.6 2 22 4.2 22 7.4c0 6.2-8 11.6-10 13.1z"/></svg></h1>
         <a class="btn ink big-btn" href="#games">Грати</a>
-        <button class="lnk-install" id="installBtn" type="button" hidden>Встановити на телефон</button>
+        <div class="hero-links"><button class="lnk-install" id="installBtn" type="button" hidden>Встановити на телефон</button><button class="lnk-install" id="shareApp" type="button">Поділитись з другом</button></div>
       </div>
     </div>
   </div>
@@ -366,6 +404,13 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
     <div class="ph-cta">
       <label class="btn ink pick">Обрати фото<input type="file" id="phFile" accept="image/*"></label>
       <span class="small-note">Фото не завантажується в інтернет: усе обробляється на твоєму телефоні.</span>
+    </div>
+  </section>
+
+  <section id="poll" hidden>
+    <div class="vote-card">
+      <div><span class="live"><i></i>Наживо</span><h2>Голосування Квартирника</h2></div>
+      <div class="vc-act"><button class="btn ink" id="voteGo" type="button">Голосувати</button><button class="btn" id="voteQr" type="button">Показати QR</button></div>
     </div>
   </section>
 
@@ -415,6 +460,16 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
 </main>
 <footer class="wrap"><p style="margin:0">Rankova Studio · Музика для всіх, а не тільки для обраних</p><p class="credit">Powered by <a href="https://github.com/max-vorozhko" target="_blank" rel="noopener">Max Vorozhko</a></p></footer>
 
+<div class="sheet" id="qrSheet" hidden role="dialog" aria-modal="true" aria-labelledby="qsTitle">
+  <div class="panel qs">
+    <button class="xbtn" id="qsClose" type="button" aria-label="Закрити">×</button>
+    <h3 id="qsTitle"></h3>
+    <div class="qs-code" id="qsCode"></div>
+    <p class="qs-note" id="qsNote"></p>
+    <div class="qs-act"><button class="btn ink" id="qsSend" type="button">Надіслати посилання</button><button class="btn" id="qsCopy" type="button">Скопіювати</button></div>
+  </div>
+</div>
+
 <div class="sheet" id="installSheet" hidden role="dialog" aria-modal="true" aria-labelledby="isTitle">
   <div class="panel">
     <button class="xbtn" id="isClose" type="button" aria-label="Закрити">×</button>
@@ -453,6 +508,16 @@ button,a,.pad,.hole{touch-action:manipulation;-webkit-tap-highlight-color:transp
       <p class="small-note" id="phMsg" hidden></p>
     </div>
   </div>
+</div>
+
+<div class="play" id="voteEd" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="play-bar">
+    <div class="wrap">
+      <h2 id="vTitle">Голосування</h2>
+      <button class="xbtn" id="vClose" type="button" aria-label="Закрити голосування">×</button>
+    </div>
+  </div>
+  <div class="wrap vote" id="vBody"></div>
 </div>
 
 <div class="play" id="play" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
@@ -604,6 +669,7 @@ const FB_CFG=window.RANKOVA_FIREBASE||{};
 const FB_ON=!!(FB_CFG.apiKey&&FB_CFG.projectId);
 const FB_SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 let fs=null,fdb=null,uid=null,tab='total',lastRows=[],unsub=null,online=false;
+let dbDone;const dbReady=new Promise(r=>dbDone=r);
 const TABS=[['total','Загальний']].concat(INSTR.map(i=>[i.id,i.inst]));
 $('#tabs').innerHTML=TABS.map(([id,n])=>`<button class="tab" type="button" data-t="${id}" aria-pressed="${id==='total'}">${n}</button>`).join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));lastRows=[];subscribe()});
@@ -639,7 +705,7 @@ function syncRemote(){
 }
 async function initDb(){
   renderRows();
-  if(!FB_ON){console.info('Rankova Arcade: заповніть RANKOVA_FIREBASE в index.html, щоб увімкнути спільний рейтинг.');note('Спільний рейтинг скоро запрацює. Твої рекорди збережено на цьому пристрої.');return}
+  if(!FB_ON){dbDone(false);console.info('Rankova Arcade: заповніть RANKOVA_FIREBASE в index.html, щоб увімкнути спільний рейтинг.');note('Спільний рейтинг скоро запрацює. Твої рекорди збережено на цьому пристрої.');return}
   try{
     const [appM,authM,fsM]=await Promise.all([import(FB_SDK+'firebase-app.js'),import(FB_SDK+'firebase-auth.js'),import(FB_SDK+'firebase-firestore.js')]);
     fs=fsM;
@@ -648,7 +714,7 @@ async function initDb(){
     const auth=authM.getAuth(app);
     subscribe();
     const cred=auth.currentUser?{user:auth.currentUser}:await authM.signInAnonymously(auth);
-    uid=cred.user.uid;
+    uid=cred.user.uid;dbDone(true);
     const mine=await fsM.getDoc(fsM.doc(fdb,'players',uid));
     if(mine.exists()){
       const r=mine.data();let changed=false;
@@ -658,7 +724,7 @@ async function initDb(){
       if(total()>(+r.total||0)||(store.nick&&store.nick!==r.nick))syncRemote();
     }else syncRemote();
     renderRows();
-  }catch(e){console.warn('Rankova Arcade: Firebase',e);note('Рейтинг тимчасово недоступний. Твої рекорди збережено на цьому пристрої.')}
+  }catch(e){dbDone(false);console.warn('Rankova Arcade: Firebase',e);note('Рейтинг тимчасово недоступний. Твої рекорди збережено на цьому пристрої.')}
 }
 
 /* ---------- analytics hooks (GA4 / GTM / Meta Pixel, якщо підключені на сайті) ---------- */
@@ -1281,8 +1347,96 @@ drawGrid();
 if(document.fonts&&document.fonts.load)Promise.all(['700 40px Comfortaa','500 40px Jost','800 20px Nunito','600 20px Nunito'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{drawGrid();if(!ed.hidden)draw()});
 }
 
+/* ---------- поділитись: QR на екрані + системне «Надіслати» ----------
+   QR згенеровані заздалегідь (статичні SVG), щоб не тягнути бібліотеку. */
+const SITE='https://max-vorozhko.github.io/rankova-arcade/';
+const QRS={
+  app:{title:'Rankova Arcade',url:SITE+'?utm_source=share',note:'Наведи камеру телефона на код, щоб відкрити гру.',text:'Музичні міні-ігри від Rankova Studio',svg:"<svg shape-rendering=\"crispEdges\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 37\"><path class=\"qrline\" stroke=\"#231f20\" d=\"M0 0.5h7m1 0h4m2 0h1m1 0h1m1 0h2m2 0h3m5 0h7m-37 1h1m5 0h1m2 0h1m1 0h3m3 0h3m5 0h2m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h2m2 0h5m1 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m5 0h3m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h4m2 0h2m6 0h1m4 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h4m1 0h4m3 0h3m2 0h1m4 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-26 1h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-28 1h1m1 0h1m3 0h2m4 0h1m2 0h5m1 0h1m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m-37 1h2m3 0h1m2 0h1m1 0h3m1 0h1m1 0h3m6 0h1m1 0h1m1 0h3m1 0h1m1 0h2m-36 1h3m1 0h2m1 0h1m3 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m6 0h1m1 0h1m-37 1h1m1 0h1m1 0h1m2 0h2m3 0h1m2 0h2m1 0h1m3 0h2m4 0h2m1 0h2m-31 1h3m1 0h1m2 0h4m1 0h1m1 0h1m2 0h2m2 0h1m3 0h1m2 0h2m1 0h1m2 0h1m-37 1h1m2 0h2m3 0h4m1 0h5m1 0h2m2 0h3m1 0h2m1 0h2m1 0h1m2 0h1m-36 1h4m1 0h4m1 0h3m1 0h2m2 0h5m1 0h3m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h2m3 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h7m-34 1h2m3 0h3m4 0h4m1 0h1m1 0h4m5 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m8 0h6m2 0h1m2 0h1m1 0h4m1 0h2m1 0h2m1 0h4m-37 1h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h2m4 0h1m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-36 1h3m1 0h1m1 0h7m4 0h3m6 0h1m1 0h1m1 0h2m-32 1h1m4 0h3m1 0h1m1 0h4m6 0h3m2 0h2m1 0h2m3 0h1m-36 1h3m1 0h2m2 0h1m6 0h2m1 0h4m1 0h2m2 0h4m5 0h1m-37 1h2m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h3m3 0h1m1 0h4m4 0h2m1 0h1m-36 1h3m3 0h1m1 0h1m1 0h1m6 0h4m1 0h2m1 0h8m1 0h1m-36 1h3m1 0h4m2 0h1m2 0h6m2 0h1m1 0h1m3 0h2m1 0h2m3 0h2m-36 1h1m3 0h1m1 0h2m1 0h2m4 0h1m1 0h1m2 0h1m1 0h9m1 0h2m1 0h1m-37 1h2m4 0h1m1 0h3m2 0h1m2 0h1m2 0h1m3 0h1m2 0h4m1 0h2m3 0h1m-35 1h2m1 0h1m1 0h1m1 0h4m2 0h2m6 0h2m1 0h2m3 0h1m1 0h1m2 0h1m-37 1h8m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m3 0h1m2 0h6m2 0h2m-29 1h1m1 0h1m1 0h1m1 0h4m1 0h1m3 0h2m2 0h2m3 0h1m3 0h1m-37 1h7m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h3m1 0h2m1 0h2m1 0h3m2 0h2m3 0h1m2 0h2m-37 1h1m1 0h3m1 0h1m4 0h2m4 0h1m2 0h3m4 0h6m2 0h2m-37 1h1m1 0h3m1 0h1m3 0h1m2 0h1m6 0h3m1 0h2m1 0h1m4 0h2m-34 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h4m5 0h1m1 0h2m1 0h1m1 0h1m-37 1h1m5 0h1m5 0h3m3 0h3m1 0h1m1 0h1m1 0h4m2 0h2m-34 1h7m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m4 0h1\"/></svg>"},
+  vote:{title:'Голосування Квартирника',url:SITE+'?utm_source=share_vote#vote',note:'Наведи камеру на код і проголосуй.',text:'Голосуй на Квартирнику Rankova Studio',svg:"<svg shape-rendering=\"crispEdges\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 37\"><path class=\"qrline\" stroke=\"#231f20\" d=\"M0 0.5h7m2 0h1m7 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h7m-37 1h1m5 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h6m4 0h4m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m2 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h4m4 0h1m4 0h2m3 0h1m-27 1h1m1 0h5m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h4m1 0h5m-34 1h1m5 0h1m2 0h1m3 0h4m3 0h3m1 0h2m2 0h1m1 0h1m3 0h1m-30 1h2m1 0h1m2 0h2m3 0h2m1 0h3m2 0h1m1 0h3m1 0h2m2 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m4 0h4m2 0h7m2 0h1m-35 1h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h6m1 0h5m-37 1h5m4 0h1m3 0h2m1 0h6m1 0h1m4 0h1m2 0h1m-31 1h2m3 0h3m1 0h2m1 0h3m1 0h1m3 0h2m2 0h1m1 0h2m1 0h4m1 0h2m-37 1h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m3 0h2m1 0h2m3 0h1m-35 1h1m3 0h1m6 0h4m5 0h3m1 0h1m2 0h3m2 0h3m-37 1h4m1 0h1m1 0h2m2 0h1m2 0h2m1 0h2m1 0h2m1 0h4m1 0h1m2 0h1m2 0h2m-34 1h3m1 0h1m1 0h4m2 0h4m1 0h1m7 0h2m1 0h2m2 0h3m-37 1h2m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1m3 0h3m7 0h5m2 0h1m-36 1h3m1 0h2m1 0h4m1 0h5m1 0h2m3 0h4m1 0h2m1 0h1m1 0h1m-34 1h2m1 0h1m3 0h1m2 0h3m2 0h1m2 0h3m1 0h1m1 0h1m2 0h2m3 0h1m-32 1h2m2 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h3m2 0h3m1 0h1m1 0h3m1 0h2m-37 1h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h3m3 0h5m2 0h1m1 0h2m1 0h2m2 0h2m-36 1h1m1 0h2m1 0h2m3 0h1m1 0h3m2 0h4m2 0h4m1 0h2m1 0h1m1 0h1m1 0h1m-37 1h3m5 0h1m1 0h1m1 0h1m1 0h3m6 0h1m1 0h2m1 0h2m1 0h1m2 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m6 0h3m-37 1h1m1 0h3m3 0h2m2 0h1m3 0h1m1 0h1m2 0h1m4 0h1m3 0h2m-32 1h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m4 0h1m1 0h9m1 0h3m-29 1h1m2 0h1m4 0h4m1 0h1m1 0h1m4 0h1m3 0h2m-34 1h7m2 0h1m2 0h1m1 0h4m2 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h1m3 0h8m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h1m3 0h2m1 0h1m6 0h2m-37 1h1m5 0h1m2 0h4m1 0h2m3 0h5m2 0h1m1 0h3m1 0h1m3 0h1m-37 1h7m1 0h1m4 0h3m1 0h3m2 0h4m3 0h2m1 0h1m1 0h3\"/></svg>"}
+};
+{
+  const qs=$('#qrSheet');let cur=null;
+  window.showQr=k=>{cur=QRS[k];$('#qsTitle').textContent=cur.title;$('#qsCode').innerHTML=cur.svg;$('#qsNote').textContent=cur.note;
+    $('#qsSend').hidden=!navigator.share;$('#qsCopy').textContent='Скопіювати';qs.hidden=false;track('share_qr',{what:k})};
+  const close=()=>{qs.hidden=true};
+  $('#qsClose').addEventListener('click',close);
+  qs.addEventListener('click',e=>{if(e.target===qs)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!qs.hidden)close()});
+  $('#qsSend').addEventListener('click',async()=>{try{await navigator.share({title:cur.title,text:cur.text,url:cur.url});track('share_link',{url:cur.url})}catch(e){}});
+  $('#qsCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cur.url);$('#qsCopy').textContent='Скопійовано'}catch(e){prompt('Скопіюй посилання:',cur.url)}});
+  $('#shareApp').addEventListener('click',()=>showQr('app'));
+}
+
+/* ---------- голосування на Квартирнику: анонімно, один голос, результати наживо ----------
+   Голоси: polls/{POLL.id}/votes/{uid}. Один документ на анонімного користувача; правила
+   в firestore.rules забороняють змінювати чи видаляти голос. Щоб закрити голосування,
+   поставте open:false. Екран для проєктора: #vote-screen (тільки результати). */
+const POLL={
+  id:"kv-2026-12-13",
+  open:false, // увімкнути (true), коли будуть справжні варіанти
+  q:"Що зіграти на біс?",
+  options:["Варіант 1","Варіант 2","Варіант 3"]
+};
+{
+  const ve=$('#voteEd'),vb=$('#vBody');
+  let vUnsub=null,counts=[0,0,0],mine=null,screen=false,sending=false;
+  const LS='rankova_vote_'+POLL.id;
+  if(POLL.open)$('#poll').hidden=false;
+  $('#voteGo').addEventListener('click',()=>openVote(false));
+  $('#voteQr').addEventListener('click',()=>showQr('vote'));
+  try{const v=localStorage.getItem(LS);if(v!==null)mine=+v}catch(e){}
+  function view(){
+    const total=counts.reduce((a,b)=>a+b,0);
+    if(!screen&&mine===null&&POLL.open){
+      vb.innerHTML=`<h3>${esc(POLL.q)}</h3><p class="v-sub">Анонімно. Один голос з телефона.</p>
+        <div class="v-opts">${POLL.options.map((o,i)=>`<button class="v-opt" type="button" data-i="${i}"${sending?' disabled':''}><b>${i+1}</b>${esc(o)}</button>`).join('')}</div>`;
+      return;
+    }
+    const max=Math.max(...counts);
+    vb.innerHTML=`<h3>${esc(POLL.q)}</h3>
+      ${!screen&&mine!==null?`<p class="v-sub">Дякуємо! Результати оновлюються наживо.</p>`:''}
+      ${!POLL.open?`<p class="v-sub">Голосування завершено.</p>`:''}
+      <div class="v-res">${POLL.options.map((o,i)=>{const pc=total?Math.round(counts[i]/total*100):0;
+        return `<div class="v-row${counts[i]&&counts[i]===max?' top':''}${i===mine?' mine':''}"><span class="bar" style="width:${pc}%"></span><span class="nm">${esc(o)}</span><span class="pc">${pc}%</span></div>`}).join('')}</div>
+      <p class="v-total">${total} ${plural(total,'голос','голоси','голосів')}</p>`;
+  }
+  function msgV(t){vb.innerHTML=`<h3>${esc(POLL.q)}</h3><p class="v-sub">${t}</p>`}
+  async function openVote(isScreen){
+    screen=!!isScreen;vb.classList.toggle('screen',screen);
+    ve.hidden=false;document.body.classList.add('lock');msgV('Підключаємось…');
+    const ok=await Promise.race([dbReady,new Promise(r=>setTimeout(()=>r(false),10000))]);
+    if(ve.hidden)return;
+    if(!ok||!fdb){msgV('Немає зв’язку. Перевір інтернет і відкрий голосування ще раз.');return}
+    if(vUnsub)vUnsub();
+    vUnsub=fs.onSnapshot(fs.collection(fdb,'polls',POLL.id,'votes'),snap=>{
+      counts=POLL.options.map(()=>0);
+      snap.forEach(d=>{const o=d.data().opt;if(o>=0&&o<counts.length)counts[o]++;if(d.id===uid){mine=o;try{localStorage.setItem(LS,o)}catch(e){}}});
+      view();
+    },()=>msgV('Результати тимчасово недоступні. Спробуй за хвилину.'));
+    track('vote_open',{poll:POLL.id,screen});
+  }
+  function closeVote(){ve.hidden=true;document.body.classList.remove('lock');if(vUnsub){vUnsub();vUnsub=null}}
+  vb.addEventListener('click',async e=>{
+    const b=e.target.closest('.v-opt');if(!b||sending||mine!==null||!POLL.open)return;
+    const i=+b.dataset.i;sending=true;view();
+    try{
+      await fs.setDoc(fs.doc(fdb,'polls',POLL.id,'votes',uid),{opt:i,at:fs.serverTimestamp()});
+      mine=i;try{localStorage.setItem(LS,i)}catch(e){}
+      track('vote_cast',{poll:POLL.id,option:i});
+    }catch(err){
+      // голос з цього пристрою вже є (правила не дають переписати) або немає мережі
+      const had=await fs.getDoc(fs.doc(fdb,'polls',POLL.id,'votes',uid)).catch(()=>null);
+      if(had&&had.exists())mine=had.data().opt;else{sending=false;view();msgV('Не вдалося надіслати голос. Перевір інтернет і спробуй ще раз.');setTimeout(view,2500);return}
+    }
+    sending=false;view();
+  });
+  $('#vClose').addEventListener('click',closeVote);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ve.hidden)closeVote()});
+  window.openVote=openVote;
+}
+
 /* ---------- deep links: #play-<гра> (ярлики на іконці застосунку) ---------- */
-function fromHash(){const m=/^#play-(\w+)$/.exec(location.hash);if(m&&INSTR.some(i=>i.id===m[1])){history.replaceState(null,'',location.pathname+location.search);openGame(m[1])}}
+function fromHash(){if(/^#vote(-screen)?$/.test(location.hash)&&(POLL.open||location.hash==='#vote-screen')){const sc=location.hash==='#vote-screen';history.replaceState(null,'',location.pathname+location.search);openVote(sc);return}const m=/^#play-(\w+)$/.exec(location.hash);if(m&&INSTR.some(i=>i.id===m[1])){history.replaceState(null,'',location.pathname+location.search);openGame(m[1])}}
 addEventListener('hashchange',fromHash);
 
 /* ---------- boot ---------- */

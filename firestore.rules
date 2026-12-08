@@ -47,5 +47,20 @@ service cloud.firestore {
             && notLower('b_ethno');
       }
     }
+
+    // Голосування на Квартирнику: polls/{pollId}/votes/{uid}.
+    // Анонімно (лише uid з анонімного входу), один голос, змінити чи видалити не можна.
+    match /polls/{pollId}/votes/{voter} {
+      allow read: if true;
+      allow create: if request.auth != null
+                    && request.auth.uid == voter
+                    && request.resource.data.keys().hasOnly(['opt', 'at'])
+                    && request.resource.data.keys().hasAll(['opt', 'at'])
+                    && request.resource.data.opt is int
+                    && request.resource.data.opt >= 0
+                    && request.resource.data.opt <= 2
+                    && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
   }
 }
